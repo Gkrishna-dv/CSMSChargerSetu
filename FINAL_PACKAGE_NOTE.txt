@@ -1,0 +1,8 @@
+ChargerSetu final branded project package
+
+This project includes the supplied ChargerSetu logo at:
+frontend/public/chargersetu-logo.png
+
+The logo is referenced by the updated sidebar/mobile brand, login page, QR/payment page, and printable charger stickers.
+
+Keep backend/.env and frontend/.env local. Create them from the .env.example files after extraction.

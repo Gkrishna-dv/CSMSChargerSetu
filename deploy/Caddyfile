@@ -1,0 +1,21 @@
+{$CHARGERSETU_DOMAIN:csms.example.com} {
+    encode zstd gzip
+
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "strict-origin-when-cross-origin"
+    }
+
+    # OCPP 1.6J and Dashboard WebSockets (WSS automatically terminated by Caddy)
+    @websockets {
+        path /ws/*
+    }
+    reverse_proxy @websockets chargersetu:8000 {
+        flush_interval -1
+    }
+
+    # REST API, OCPI 2.2.1, Firmware download, and React SPA
+    reverse_proxy chargersetu:8000
+}

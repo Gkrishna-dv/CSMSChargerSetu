@@ -1,0 +1,56 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-chargersetu}
+      POSTGRES_USER: ${POSTGRES_USER:-chargersetu}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backups:/backups
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-chargersetu} -d ${POSTGRES_DB:-chargersetu}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  chargersetu:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - ./backend/.env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-chargersetu}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-chargersetu}
+      FIRMWARE_STORAGE_DIR: /var/lib/chargersetu/firmware
+      PORT: 8000
+    volumes:
+      - firmware_storage:/var/lib/chargersetu/firmware
+    expose:
+      - "8000"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - chargersetu
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      CHARGERSETU_DOMAIN: ${CHARGERSETU_DOMAIN:-csms.example.com}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  pgdata:
+  firmware_storage:
+  caddy_data:
+  caddy_config:

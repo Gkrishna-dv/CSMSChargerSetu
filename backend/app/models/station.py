@@ -1,0 +1,28 @@
+from sqlalchemy import Float, ForeignKey, Integer, String, Text
+from sqlalchemy.orm import Mapped, mapped_column
+from ..core.database import Base
+
+
+class Station(Base):
+    __tablename__ = 'stations'
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    partner_id: Mapped[int | None] = mapped_column(ForeignKey('partners.id'), nullable=True, default=None, index=True)
+    name: Mapped[str] = mapped_column(String(180), nullable=False)
+    address: Mapped[str] = mapped_column(Text, default='')
+    city: Mapped[str] = mapped_column(String(80), default='')
+    state: Mapped[str] = mapped_column(String(80), default='Gujarat')
+    country: Mapped[str] = mapped_column(String(64), default='India')
+    postal_code: Mapped[str] = mapped_column(String(16), default='')
+    timezone: Mapped[str] = mapped_column(String(64), default='Asia/Kolkata')
+    latitude: Mapped[float] = mapped_column(Float, default=0)
+    longitude: Mapped[float] = mapped_column(Float, default=0)
+    onsite_person_name: Mapped[str] = mapped_column(String(120), default='')
+    onsite_contact: Mapped[str] = mapped_column(String(32), default='')
+    emergency_contact: Mapped[str] = mapped_column(String(32), default='')
+    operating_hours: Mapped[str] = mapped_column(String(120), default='24 hours')
+    amenities: Mapped[str] = mapped_column(Text, default='[]')
+    documents: Mapped[str] = mapped_column(Text, default='[]')
+    status: Mapped[str] = mapped_column(String(24), default='Active')
+    grid_limit_kw: Mapped[float | None] = mapped_column(Float, nullable=True)
+    created_at: Mapped[str] = mapped_column(String(40), default='')
+    updated_at: Mapped[str] = mapped_column(String(40), default='')

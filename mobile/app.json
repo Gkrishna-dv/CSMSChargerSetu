@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "ChargerSetu",
+    "slug": "chargersetu-ev",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0B111A",
+    "primaryColor": "#34D399",
+    "android": { "package": "com.chargersetu.driver" },
+    "ios": { "bundleIdentifier": "com.chargersetu.driver" }
+  }
+}
